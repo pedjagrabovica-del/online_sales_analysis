@@ -18,4 +18,12 @@ class ProductManager:
     def total_inventory_value(self):
         total = sum(product.price * product.quantity for product in self.products)
         return total
+    
+    def product_removal(self, name):
+        for product in self.products:
+            if product.name == name:
+                self.products.remove(product)
+                print(f"Proizvod {name} je obrisan.")
+                return
+            print(f"Proizvod {name} nije pronađen.")
 
